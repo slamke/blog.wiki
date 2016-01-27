@@ -1,10 +1,10 @@
 #Scala的反射机制
-1. Manifest & ClassManifest
+## Manifest & ClassManifest
 Manifest是在编译时捕捉的，编码了“捕捉时”所致的类型信息。然后就可以在运行时检查和使用类型信息，但是manifest只能捕捉当Manifest被查找时在隐式作用域里的类型。
 ``` scala 
 def first[A : ClassManifest](x:Array[A]) = Arraay(x(0))
 ```
-2. ClassTag & TypeTag
+## ClassTag & TypeTag
 scala在2.10里却用TypeTag替代了Manifest，用ClassTag替代了ClassManifest，原因是在路径依赖类型中，Manifest存在问题：
 ``` scala 
 scala> class Foo{class Bar}
@@ -44,7 +44,7 @@ res0: reflect.runtime.universe.TypeTag[List[Int]] = TypeTag[List[Int]]
 ```
 通过TypeTag的tpe方法获得需要的Type(如果不是从对象换取Type 而是从class中获得 可以直接用 typeOf[类名])
 
-3. 反射获取TypeTag和ClassTag
+## 反射获取TypeTag和ClassTag
 String---------->Calss-------------->Manifest-------->TypeTag
 Class.forName    ManifestFactory.classType scala.reflect.runtime.universe.manifestToTypeTag
 ``` scala
